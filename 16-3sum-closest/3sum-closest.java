@@ -1,27 +1,26 @@
 class Solution {
     public int threeSumClosest(int[] nums, int target) {
         Arrays.sort(nums);
-        int n = nums.length;
-        int max_diff = Integer.MAX_VALUE;
-        int closest= 0;
-        for(int i=0;i<n;i++){
-            int left = i+1;
-            int right = n-1;
-            while(left<right){
-                int sum = nums[i]+nums[left]+nums[right];
-                int diff = Math.abs(sum-target);
-                if(diff<max_diff){
-                    max_diff = diff;
-                    closest = sum;
-                }
-                else if(sum>target){
-                    right--;
-                }
-                else{
-                    left++;
-                }
+      int ans = nums[0]+nums[1]+nums[2];
+      for(int i=0;i<nums.length-2;i++){
+        int left = i+1;
+        int right = nums.length-1;
+        while(left<right){
+            int sum = nums[i]+nums[left]+nums[right];
+            if(Math.abs(sum-target)<Math.abs(ans-target)){
+                ans=sum;
+            }
+            if(sum>target){
+                right--;
+            }
+            else if(sum==target){
+                return sum;
+            }
+            else{
+                left++;
             }
         }
-        return closest;
+      }
+      return ans;
     }
 }
