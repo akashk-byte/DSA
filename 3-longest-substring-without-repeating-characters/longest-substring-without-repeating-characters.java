@@ -9,9 +9,8 @@ class Solution {
                 set.remove(s.charAt(left));
                 left++;
             }
-                set.add(ch);
-            int len = right-left+1;
-            max= Math.max(len,max);
+            set.add(ch);
+            max = Math.max(max,right-left+1);
         }
         return max;
     }
