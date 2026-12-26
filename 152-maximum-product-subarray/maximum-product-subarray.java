@@ -1,19 +1,16 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int maxending=nums[0];
-        int minending =nums[0];
-        int ans = nums[0];
+        int ms = nums[0];
+        int cs = nums[0];
+        int res = nums[0];
         for(int i=1;i<nums.length;i++){
-            int peviousmax= maxending;
-            int previousmin = minending;
-
-            int op2 = peviousmax * nums[i];
-            int op3 = previousmin * nums[i];
-            int op1 = nums[i];
-            maxending = Math.max(op1 , Math.max(op2,op3));
-            minending = Math.min(op1 , Math.min(op2,op3));
-            ans = Math.max(ans,maxending);
+            int v1 = nums[i];
+            int v2 = ms*nums[i];
+            int v3  = cs*nums[i];
+            ms = Math.max(v1,Math.max(v2,v3));
+            cs = Math.min(v1,Math.min(v2,v3));   
+            res = Math.max(res,Math.max(ms,cs));
         }
-        return ans;
+        return res;
     }
 }
