@@ -8,7 +8,7 @@ class Solution {
             int v2 = minsum+nums[i];
             maxsum = (Math.max(nums[i],v1));
             minsum = (Math.min(nums[i],v2));
-            ans = Math.max(Math.abs(ans),Math.max(Math.abs(maxsum),Math.abs(minsum)));
+            ans = Math.abs(Math.max(Math.abs(ans),Math.max(Math.abs(maxsum),Math.abs(minsum))));
         }
         return Math.abs(ans);
     }
